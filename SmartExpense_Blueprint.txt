@@ -1,0 +1,32 @@
+# Project Blueprint: SmartExpense
+# Tagline: Enterprise-grade AI-powered Expense Management System.
+
+## 1. Core Problem & Solution
+- Problem: Manual, slow, and error-prone expense reimbursement processes in companies.
+- Solution: A mobile app (React Native) where employees snap photos of receipts. AI (OCR) extracts data, and a Node.js backend manages a multi-role approval workflow (Employee -> Manager -> Finance).
+
+## 2. Technical Stack
+- Frontend: React Native (TypeScript), React Navigation, Axios, Chart-kit.
+- Backend: Node.js, Express.js.
+- Database: MongoDB (Atlas) with Mongoose.
+- Authentication: JWT with Role-Based Access Control (RBAC).
+- AI/OCR: Google Vision API or Tesseract.js.
+- File Storage: Cloudinary or AWS S3.
+
+## 3. Database Schema (MongoDB)
+- User: _id, name, email, password, role (Employee, Manager, Admin), managerId.
+- Expense: userId, amount, currency, merchant, date, category, receiptUrl, status (Draft, Pending, Approved, Rejected, Paid), rejectionReason.
+- Report: title, totalAmount, status, expenseIds[].
+
+## 4. Key Features
+- Multi-role Authentication (RBAC).
+- AI-Powered Receipt Scanning (OCR).
+- Real-time Approval Workflow.
+- Expense Analytics Dashboards.
+
+## 5. Development Phases
+- Phase 1: Node.js Backend & MongoDB Setup (Auth & Roles).
+- Phase 2: React Native Frontend (Navigation & Auth Screens).
+- Phase 3: OCR Integration & Expense Submission.
+- Phase 4: Approval UI & Finance Admin Dashboard.
+- Phase 5: Notifications & Charts.

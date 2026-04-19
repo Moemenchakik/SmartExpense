@@ -1,0 +1,48 @@
+==================================================
+SMARTEXPENSE - FULL STACK APP CATALOG
+==================================================
+
+SmartExpense is a professional-grade Expense Management System built with a 
+React Native (TypeScript) mobile frontend and a Node.js/Express (MongoDB) backend.
+
+--------------------------------------------------
+1. USER ONBOARDING & SECURITY
+--------------------------------------------------
+* Manager Registration: Sign up as a new "Manager" to start a new company team.
+* Employee Registration: Sign up as an "Employee" and link to a manager via their email (Team Code).
+* Secure Authentication: JWT-based login with encrypted password handling (bcryptjs).
+* Session Persistence: Automatic login using AsyncStorage to remember user sessions.
+* Role-Based Access: Adaptive UI that renders different screens for Employees vs. Managers.
+
+--------------------------------------------------
+2. FOR EMPLOYEES (EXPENSE TRACKING)
+--------------------------------------------------
+* Modern Dashboard: Premium UI summary of "Total Spent," "Pending," and "Approved" amounts.
+* Visual Analytics: Dynamic Pie Chart breaking down spending by category (Travel, Food, etc.).
+* Magic AI Scan: Simulated OCR technology to extract Merchant and Amount from receipt photos.
+* Manual Logging: Manually enter amount, merchant, category, and optional notes.
+* Activity Feed: Live list of submitted expenses with real-time status tags (Pending/Approved/Rejected).
+* Pull-to-Refresh: Instant data synchronization with the backend server.
+
+--------------------------------------------------
+3. FOR MANAGERS (APPROVAL WORKFLOW)
+--------------------------------------------------
+* Approval Portal: Dedicated "Manager Portal" to review and manage team requests.
+* Team Filtering: Automated logic to show ONLY expenses from employees linked to that manager.
+* Request Detail: View employee name, email, merchant, amount, and date for every submission.
+* Decision Actions: One-tap "Approve" or "Reject" functionality for every pending expense.
+* Approval Summary: Real-time count of pending requests and today's approved total.
+
+--------------------------------------------------
+4. PREMIUM DESIGN & ARCHITECTURE
+--------------------------------------------------
+* Cyber Blue Theme: Modern "Glassmorphism" UI with soft shadows and Indigo/Slate palette.
+* Safe Area Support: Notch and Status Bar compatibility using useSafeAreaInsets.
+* Profile Management: Modern slide-up modal for viewing user details and logging out.
+* Centralized API: Professional Axios client with interceptors for token injection and error handling.
+* Type Safety: Full TypeScript implementation with shared interfaces for Users and Expenses.
+
+==================================================
+Built by: Mouemen El Chakik
+Tech Stack: React Native, Node.js, Express, MongoDB, TypeScript
+==================================================
