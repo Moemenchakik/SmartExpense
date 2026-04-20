@@ -25,7 +25,7 @@ import {
   ChevronLeft
 } from 'lucide-react-native';
 import api from '../api/client';
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { launchCamera, launchImageLibrary, ImagePickerResponse } from 'react-native-image-picker';
 
 const CATEGORIES = ['Travel', 'Food', 'Supplies', 'Utilities', 'Other'];
 
@@ -41,9 +41,10 @@ const AddExpenseScreen = ({ navigation }: any) => {
   const handleScan = async () => {
     const options: any = {
       mediaType: 'photo',
-      includeBase64: false,
-      maxHeight: 2000,
-      maxWidth: 2000,
+      includeBase64: true, // We need this now!
+      maxHeight: 1200, // Reduced size slightly for faster upload
+      maxWidth: 1200,
+      quality: 0.8,
     };
 
     Alert.alert('AI Receipt Scan', 'How would you like to capture the receipt?', [
@@ -55,44 +56,51 @@ const AddExpenseScreen = ({ navigation }: any) => {
 
   const capturePhoto = (options: any) => {
     launchCamera(options, (response) => {
-      if (response.didCancel) return;
-      if (response.assets?.[0]?.uri) {
-        processReceipt(response.assets[0].uri);
-      }
+      handleImagePickerResponse(response);
     });
   };
 
   const pickImage = (options: any) => {
     launchImageLibrary(options, (response) => {
-      if (response.didCancel) return;
-      if (response.assets?.[0]?.uri) {
-        processReceipt(response.assets[0].uri);
-      }
+      handleImagePickerResponse(response);
     });
   };
 
-  const processReceipt = (uri: string) => {
+  const handleImagePickerResponse = (response: ImagePickerResponse) => {
+    if (response.didCancel) return;
+    
+    const asset = response.assets?.[0];
+    if (asset?.uri && asset?.base64) {
+      processReceipt(asset.uri, asset.base64, asset.type || 'image/jpeg');
+    } else {
+      Alert.alert('Error', 'Could not get image data.');
+    }
+  };
+
+  const processReceipt = async (uri: string, base64: string, mimeType: string) => {
     setReceiptImage(uri);
     setScanning(true);
 
-    // Simulate AI Extraction logic (2.5s delay)
-    setTimeout(() => {
-      const mockResults = [
-        { merchant: 'Starbucks', amount: '12.50', category: 'Food' },
-        { merchant: 'Apple Store', amount: '1200.00', category: 'Supplies' },
-        { merchant: 'Uber', amount: '24.00', category: 'Travel' },
-        { merchant: 'Shell Gas', amount: '45.75', category: 'Travel' }
-      ];
+    try {
+      // Send as simple JSON with base64 string
+      const response = await api.post('/expenses/scan', {
+        base64,
+        mimeType
+      });
+
+      const { merchant, amount, category } = response.data;
       
-      const randomResult = mockResults[Math.floor(Math.random() * mockResults.length)];
+      setMerchant(merchant || '');
+      setAmount(amount?.toString() || '');
+      if (category) setCategory(category);
       
-      setMerchant(randomResult.merchant);
-      setAmount(randomResult.amount);
-      setCategory(randomResult.category);
+      Alert.alert('Magic Scan Complete!', `We've extracted $${amount} from ${merchant}`);
+    } catch (error: any) {
+      console.error('Scan error:', error.response?.data || error.message);
+      Alert.alert('Scan Failed', 'We couldn\'t process the receipt. Please enter details manually.');
+    } finally {
       setScanning(false);
-      
-      Alert.alert('Magic Scan Complete!', `We've extracted $${randomResult.amount} from ${randomResult.merchant}`);
-    }, 2500);
+    }
   };
 
   const handleSave = async () => {

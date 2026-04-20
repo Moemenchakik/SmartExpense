@@ -19,7 +19,7 @@ React Native (TypeScript) mobile frontend and a Node.js/Express (MongoDB) backen
 --------------------------------------------------
 * Modern Dashboard: Premium UI summary of "Total Spent," "Pending," and "Approved" amounts.
 * Visual Analytics: Dynamic Pie Chart breaking down spending by category (Travel, Food, etc.).
-* Magic AI Scan: Simulated OCR technology to extract Merchant and Amount from receipt photos.
+* Magic AI Scan: Real-world OCR powered by Gemini 1.5 Flash to extract Merchant, Amount, and Category from receipt photos.
 * Manual Logging: Manually enter amount, merchant, category, and optional notes.
 * Activity Feed: Live list of submitted expenses with real-time status tags (Pending/Approved/Rejected).
 * Pull-to-Refresh: Instant data synchronization with the backend server.
