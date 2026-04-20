@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "TrainingProject.app"
-               BlueprintName = "TrainingProject"
-               ReferencedContainer = "container:TrainingProject.xcodeproj">
+               BuildableName = "SmartExpense.app"
+               BlueprintName = "SmartExpense"
+               ReferencedContainer = "container:SmartExpense.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "TrainingProjectTests.xctest"
-               BlueprintName = "TrainingProjectTests"
-               ReferencedContainer = "container:TrainingProject.xcodeproj">
+               BuildableName = "SmartExpenseTests.xctest"
+               BlueprintName = "SmartExpenseTests"
+               ReferencedContainer = "container:SmartExpense.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "TrainingProject.app"
-            BlueprintName = "TrainingProject"
-            ReferencedContainer = "container:TrainingProject.xcodeproj">
+            BuildableName = "SmartExpense.app"
+            BlueprintName = "SmartExpense"
+            ReferencedContainer = "container:SmartExpense.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "TrainingProject.app"
-            BlueprintName = "TrainingProject"
-            ReferencedContainer = "container:TrainingProject.xcodeproj">
+            BuildableName = "SmartExpense.app"
+            BlueprintName = "SmartExpense"
+            ReferencedContainer = "container:SmartExpense.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
